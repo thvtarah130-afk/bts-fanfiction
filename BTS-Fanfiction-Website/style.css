@@ -1,0 +1,35 @@
+body{
+background:linear-gradient(135deg,#0b0014,#210033,#3a0066);
+color:white;
+font-family:Poppins, sans-serif;
+cursor:url('https://cur.cursors-4u.net/cursors/cur-13/cur1142.cur'),auto;
+}
+
+header{
+padding:25px;
+text-align:center;
+font-size:28px;
+background:#12001c;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:15px;
+background:#1b0029;
+padding:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:8px 14px;
+border-radius:8px;
+}
+
+.story{
+background:#220033;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS Fanfiction World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0b0014,#210033,#3a0066);
+color:white;
+}
+
+header{
+padding:25px;
+text-align:center;
+font-size:28px;
+background:#12001c;
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+padding:15px;
+background:#1b0029;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:8px 14px;
+border-radius:8px;
+}
+
+nav a:hover{
+background:#a855f7;
+}
+
+section{
+padding:60px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+h1,h2{
+text-align:center;
+margin-bottom:20px;
+color:#e9c6ff;
+}
+
+.hero{
+background:#1a0026;
+padding:30px;
+border-radius:20px;
+line-height:1.8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1a0026;
+padding:15px;
+border-radius:20px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:15px;
+}
+
+.story-box{
+background:#140020;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+
+textarea,input{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#a855f7;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.story{
+background:#220033;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.chapter{
+background:#2b0044;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.comment{
+background:#1a0026;
+padding:10px;
+border-radius:10px;
+margin-top:8px;
+}
+
+.cover{
+width:100%;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.like{
+cursor:pointer;
+margin-top:10px;
+}
+
+.tag{
+background:#a855f7;
+padding:3px 8px;
+border-radius:8px;
+margin-right:5px;
+font-size:12px;
+}
+
+.search{
+max-width:400px;
+margin:auto;
+margin-bottom:20px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#12001c;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>💜 BTS Fanfiction World 💜</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#members">Members</a>
+<a href="#stories">Stories</a>
+<a href="#profile">Profile</a>
+</nav>
+
+<section id="home">
+<h1>Welcome to the world of ARMY and BTS</h1>
+
+<div class="hero">
+This website is a pure fanfiction based world for ARMY.
+Explore BTS, read stories, and dive into imagination.
+
+<br><br>
+Followers: <span id="followers">128</span>
+<button onclick="follow()">Follow</button>
+
+<br><br>
+<button>Instagram</button>
+
+</div>
+</section>
+
+<section id="members">
+<h2>BTS Members</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/rm.jpg">
+<h3>RM</h3>
+</div>
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/jin.jpg">
+<h3>Jin</h3>
+</div>
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/suga.jpg">
+<h3>Suga</h3>
+</div>
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/jhope.jpg">
+<h3>J-Hope</h3>
+</div>
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/jimin.jpg">
+<h3>Jimin</h3>
+</div>
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/v.jpg">
+<h3>V</h3>
+</div>
+
+<div class="card">
+<img src="https://ibighit.com/bts/images/bts/profile/member/jungkook.jpg">
+<h3>Jungkook</h3>
+</div>
+
+</div>
+</section>
+
+<section id="stories">
+<h2>Fanfiction Stories</h2>
+
+<div class="search">
+<input id="search" placeholder="Search story..." onkeyup="searchStory()">
+</div>
+
+<div class="story-box">
+
+<h3>Create Story</h3>
+
+<input id="storyTitle" placeholder="Story title">
+<input id="coverUrl" placeholder="Cover image URL">
+<input id="tags" placeholder="Tags (Jungkook, Mafia, Romance)">
+<input id="chapterTitle" placeholder="Chapter title">
+
+<textarea id="chapterText" placeholder="Write chapter..."></textarea>
+
+<button onclick="addChapter()">Add Chapter</button>
+<button onclick="publishStory()">Publish Story</button>
+
+<div id="stories"></div>
+
+</div>
+</section>
+
+<section id="profile">
+<h2>Author Profile</h2>
+
+<div class="hero">
+<h3>ARMY Writer</h3>
+<p>BTS fanfiction author. Welcome to my universe.</p>
+</div>
+
+</section>
+
+<footer>Made with 💜 for ARMY</footer>
+
+<script>
+let chapters=[];
+
+function follow(){
+let f=document.getElementById('followers');
+f.innerText=parseInt(f.innerText)+1;
+}
+
+function addChapter(){
+let t=document.getElementById('chapterTitle').value;
+let txt=document.getElementById('chapterText').value;
+
+chapters.push({t,txt});
+
+alert('Chapter added');
+}
+
+function publishStory(){
+
+let title=document.getElementById('storyTitle').value;
+let cover=document.getElementById('coverUrl').value;
+let tags=document.getElementById('tags').value.split(',');
+
+let story=document.createElement('div');
+story.className='story';
+
+if(cover){
+let img=document.createElement('img');
+img.src=cover;
+img.className='cover';
+story.appendChild(img);
+}
+
+let h=document.createElement('h3');
+h.innerText=title;
+story.appendChild(h);
+
+let tagBox=document.createElement('div');
+
+tags.forEach(t=>{
+let s=document.createElement('span');
+s.className='tag';
+s.innerText=t;
+tagBox.appendChild(s);
+});
+
+story.appendChild(tagBox);
+
+let like=document.createElement('div');
+like.className='like';
+like.innerText='❤️ 0 likes';
+
+let count=0;
+
+like.onclick=()=>{
+count++;
+like.innerText='❤️ '+count+' likes';
+}
+
+story.appendChild(like);
+
+chapters.forEach(c=>{
+let ch=document.createElement('div');
+ch.className='chapter';
+
+ch.innerHTML='<h4>'+c.t+'</h4><p>'+c.txt+'</p>';
+
+story.appendChild(ch);
+});
+
+let input=document.createElement('input');
+input.placeholder='comment...';
+
+let btn=document.createElement('button');
+btn.innerText='comment';
+
+let box=document.createElement('div');
+
+btn.onclick=()=>{
+let c=document.createElement('div');
+c.className='comment';
+c.innerText=input.value;
+box.appendChild(c);
+input.value='';
+}
+
+story.appendChild(input);
+story.appendChild(btn);
+story.appendChild(box);
+
+document.getElementById('stories').appendChild(story);
+
+chapters=[];
+}
+
+function searchStory(){
+
+let input=document.getElementById('search').value.toLowerCase();
+let stories=document.querySelectorAll('.story');
+
+stories.forEach(s=>{
+if(s.innerText.toLowerCase().includes(input))
+s.style.display='block';
+else
+s.style.display='none';
+});
+
+}
+
+
+window.onload=function(){
+
+chapters=[
+{
+t:"Chapter 1: Purple Night",
+txt:"Taehyung stood under the rain, watching the quiet street. You walked past him, your purple umbrella catching his attention. 'You like purple too?' he asked softly."
+},
+{
+t:"Chapter 2: The Promise",
+txt:"He handed you his scarf before leaving. 'Keep it… I'll find you again.' Your heart raced, wondering why his words felt like destiny."
+}
+];
+
+document.getElementById('storyTitle').value='When The Purple Thread Connects Us';
+document.getElementById('tags').value='Taehyung, Romance, Soft AU';
+document.getElementById('coverUrl').value='https://i.imgur.com/8Km9tLL.jpg';
+
+publishStory();
+
+}
+</script>
+
+</body>
+</html>
